@@ -1,5 +1,5 @@
 type GroupsMap<T> = {
-  [key: string]: T[];
+  [key: string | number]: T[];
 };
 
 export function groupByKey<Type>(
@@ -12,7 +12,9 @@ export function groupByKey<Type>(
   const uniqueKeys = new Set(diffKeys);
 
   for (const unKey of uniqueKeys) {
-    result[String(unKey)] = items.filter((x) => x[key] === unKey);
+    if (typeof unKey === 'string' || typeof unKey === 'number') {
+      result[unKey] = items.filter((x) => x[key] === unKey);
+    }
   }
 
   return result;
