@@ -1,5 +1,5 @@
 type GroupsMap<T> = {
-  [key: string | number]: T[];
+  [key: string]: T[];
 };
 
 export function groupByKey<Type>(
