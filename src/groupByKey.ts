@@ -2,9 +2,9 @@ type GroupsMap<T> = {
   [key: string]: T[];
 };
 
-export function groupByKey<T, K extends keyof T>(
+export function groupByKey<K extends PropertyKey, T extends Record<K, string>>(
   items: T[],
-  key: K & (T[K] extends string ? K : never),
+  key: K,
 ): GroupsMap<T> {
   // write code here;
   const result: GroupsMap<T> = {};
